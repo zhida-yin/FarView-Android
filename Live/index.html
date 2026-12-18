@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+@@CSP@@
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191d21">
+<title>望远 · 风景发现簿</title>
+<style>
+@font-face{font-family:Wangyuan;src:url(data:font/woff2;base64,@@SERIF@@) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --paper:#faf8f3;--surface:#fffefa;--ink:#191d21;--grey:#696763;--danger:#a23e31;--line:#e3dfd7;
+  --gold:#856332;--glow:#e0c597;--ivory:#faf7f0;
+  --safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);
+  --vh:100vh;--available:calc(var(--vh) - var(--safe-top) - var(--safe-bottom));
+  --serif:Wangyuan,"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,serif;
+  --gutter:6.5%;--nav:60px;
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#e7e4df;
+  -webkit-font-smoothing:antialiased
+}
+@supports(height:100dvh){:root{--vh:100dvh}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body,p,h1,h2,h3,figure{margin:0}
+body{position:relative;max-width:600px;margin:auto;min-height:var(--vh);background:var(--paper);-webkit-text-size-adjust:100%}
+body:not([data-view=home]){padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
+body[data-view=home]{max-width:none;--gutter:clamp(21px,7vw,66px);--mast:clamp(66px,9.4vh,96px);background:var(--ink);color:white}
+body[data-view=moviePanel]{background:#000;color:var(--ivory)}
+button,input,summary{color:inherit;font:inherit}
+button,summary{cursor:pointer;touch-action:manipulation;min-height:44px}
+button{background:none;border:0;padding:0;transition:background .16s,transform .16s}
+button:disabled{opacity:.5;cursor:default}
+button:active:not(:disabled){transform:scale(.976)}
+:focus-visible{outline:2px solid #b18a4c;outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;width:21px;height:21px;flex-shrink:0}
+small,.hint{color:var(--grey);font-size:13px;line-height:1.6}
+h1,h2,h3,.brand{font:600 26px/1.42 var(--serif);letter-spacing:.035em;overflow-wrap:anywhere}
+h2{font-size:clamp(20px,5.8vw,27px)}
+h3{font-size:19px}
+p{font-size:15px;line-height:1.72}
+.row,.brand,.key,.btn,.actions,.meta,.subtle,.foot,.icon,.bar,.switches,summary,.eyebrow{display:flex;align-items:center;gap:9px}
+.bar,.row,.foot{justify-content:space-between}
+.bar{height:var(--nav);padding:0 var(--gutter);position:relative;z-index:2}
+.brand{height:var(--mast);color:#fffffff5;font-size:clamp(29px,8.1vw,40px);letter-spacing:.13em;text-shadow:0 1px 3px #07122380,0 2px 15px #0a142855}
+#back{width:44px;margin-left:-12px}
+#back svg{width:23px;height:23px}
+#barTitle{position:absolute;left:50%;transform:translateX(-50%);font-size:16px;font-weight:550;letter-spacing:.12em;white-space:nowrap}
+.icon,.subtle{font-size:14px;justify-content:center;gap:7px}
+.icon svg{width:20px}
+.bar #history{width:44px;margin-right:-10px}
+.bar #history span{display:none}
+#aboutBtn{display:none;color:var(--grey)}
+body[data-view=book] #aboutBtn{display:flex}
+body[data-view=home] .bar{display:none}
+#homeActions{display:flex;gap:clamp(10px,3vw,18px);width:100%;max-width:570px;align-self:center}
+#homeActions button{white-space:nowrap}
+#homeActions button:focus-visible{outline-color:var(--ivory)}
+#homeActions #history{width:35%;font-size:15px;letter-spacing:.05em;gap:6px;border-radius:32px;background:#12172169;
+  border:1px solid #ffffff52;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#homeActions #history svg{width:20px;height:20px}
+.land{isolation:isolate;position:relative;overflow:hidden;min-height:var(--vh);display:flex;flex-direction:column;
+  padding:var(--safe-top) calc(var(--safe-right) + var(--gutter)) calc(var(--safe-bottom) + clamp(22px,4.4vh,52px)) calc(var(--safe-left) + var(--gutter));
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.land img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
+/* Only the text gets a local shadow. Leave the full photograph unfiltered. */
+.land .intro,.land .legend{position:relative}
+.land .intro:before,.land .legend:before{position:absolute;inset:-28px auto -26px -14%;content:"";z-index:-1;pointer-events:none;
+  width:min(116%,445px);background:radial-gradient(ellipse closest-side,#09182c1f,transparent)}
+.land .legend:before{width:min(100%,375px);background:radial-gradient(ellipse closest-side,#08142126,transparent)}
+.intro{margin:-4px 0 auto;min-height:125px;letter-spacing:.052em;font-size:clamp(13px,3.75vw,17px);line-height:1.9;
+  color:rgba(255,255,255,.96);text-shadow:0 1px 3px #060f20be,0 1px 9px #08172a8c}
+.land .legend{margin:9vh 0 clamp(23px,4.2vh,54px);
+  color:#fffefa;text-shadow:0 1px 4px #090e1ba6,0 2px 13px #0811208a}
+#city{display:flex;align-items:center;font-size:13px;letter-spacing:.13em;gap:6px;color:#fffffffa;font-weight:500}
+#city svg{width:15px;height:15px;stroke-width:1.7}
+#placeName{font:600 clamp(28px,9vw,48px)/1.26 var(--serif);letter-spacing:.08em;margin:9px 0 0}
+.btn{background:linear-gradient(155deg,#30343a,#1a1e23 78%);color:var(--ivory);font-weight:550;letter-spacing:.065em;font-size:16px;
+  justify-content:center;min-height:54px;border-radius:32px;padding:12px 15px;width:100%;
+  box-shadow:0 6px 16px -9px #11151d59,inset 0 1px 0 #ffffff20}
+.actions .btn{flex:1}
+#openCam,#share,.finder .btn{background:linear-gradient(108deg,#fffefaed,#f4eddfed);border:1px solid #ffffffe6;
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);color:var(--ink);box-shadow:0 6px 20px -7px #0308115c,inset 0 1px 0 #fff}
+#openCam{flex:1;font-size:17px;gap:11px;min-height:56px;letter-spacing:.1em}
+#openCam svg{width:23px;height:23px;stroke-width:1.6}
+.light{color:var(--ink);background:#ece8df;box-shadow:none}
+.subtle svg{width:17px}
+.foot{min-height:48px;font-size:14px;gap:5px}
+.foot button,.subtle{color:var(--ink)}
+#splash{flex:1;font-size:14px;color:#ffffffcf;min-height:56px;text-align:center;padding:16px 0}
+#work,#book,#detail,#moviePanel{padding:0 var(--gutter) 22px}
+#work,#moviePanel{min-height:calc(var(--available) - var(--nav));display:flex;flex-direction:column}
+#work{padding:0 0 8px}
+#photoArea{flex:1;position:relative;min-height:180px;display:grid;place-items:center}
+#frame{position:absolute;inset:0;margin:auto;background:#ede9e1;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+#scan{position:absolute;left:0;top:0;width:100%;height:24%;background:linear-gradient(transparent,#fff3d344);border-bottom:1px solid #fff3cf;pointer-events:none;animation:sweep 1.8s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateY(-110%)}100%{transform:translateY(420%)}}
+#tool{padding:clamp(17px,2.8vh,28px) var(--gutter) 0}
+.key,.eyebrow{font-weight:500;color:var(--gold);font-size:13px;letter-spacing:.09em;min-height:22px}
+.key:before{content:"";width:19px;height:1px;background:currentColor}
+#hintStep{color:var(--grey);font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+#prompt{margin:7px 0 4px;letter-spacing:.035em}
+#tool p{color:var(--grey);margin:5px 0 14px;font-size:14px;line-height:1.68}
+#picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.option{border:1px solid var(--line);background:var(--surface);border-radius:12px;min-height:82px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:8px;font-size:15px;padding:8px 3px}
+.option:active,.option.chosen,.switches .chosen{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.option i{width:25px;height:25px;box-shadow:inset 0 1px 3px #0002,0 0 0 1px #0001;border-radius:50%;display:block}
+.option svg{width:29px;height:23px;stroke-width:1.55}
+.option span{font:500 14px/1.3 Georgia,serif;color:var(--gold)}
+.option:active span,.option.chosen span{color:var(--glow)}
+.choiceRow{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:5px}
+.choiceRow button:first-child:nth-last-child(2)[hidden]+button,.choiceRow button:only-child{margin:auto}
+.choiceRow button:first-child:not([hidden]):has(+button[hidden]){margin:auto}
+#tool .choiceRow .subtle{min-width:72px}
+#tool .choiceRow button:first-child{color:var(--grey);font-size:13px}
+#tool .choiceRow button:first-child[hidden]+button:after{content:"";width:6px;height:6px;transform:rotate(-45deg);border-right:1.5px solid;border-bottom:1.5px solid}
+#rightAction{font-weight:550}
+#guess{font-size:13px;line-height:1.65;color:var(--grey);margin:8px 0 16px}
+#fields{margin:14px 0 20px}
+.meta{width:100%;border-bottom:1px solid var(--line);margin:0;color:var(--grey);font-size:14px;gap:12px}
+.meta span{flex:0 0 33px}
+.meta input{color:var(--ink);background:transparent;border:none;border-radius:4px;padding:12px 4px;min-width:0;flex:1;font-size:16px}
+#notice{color:#92412e;font-size:13px;line-height:1.65;margin:8px 0}
+#notice:empty{display:none}
+progress{accent-color:var(--gold);width:100%;height:6px}
+#book .row{flex-wrap:wrap;align-items:baseline;margin:4px 0 20px}
+#book h1{font-size:32px;letter-spacing:.08em}
+#bookCount{letter-spacing:.03em}
+#entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+.entry{position:relative;text-align:left;min-width:0;align-self:start}
+.entry img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#ede9e1}
+.entry small,.entry strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry strong{font:600 19px/1.5 "Songti SC","Noto Serif CJK SC",serif;margin:9px 0 3px}
+.entry small{font-size:12px;line-height:1.75;font-variant-numeric:tabular-nums}
+.entry em{position:absolute;top:10px;right:10px;background:#14171daa;color:#fff;backdrop-filter:blur(8px);padding:5px 9px;border-radius:18px;font-style:normal;font-size:11px}
+.entry:first-child{grid-column:span 2;overflow:hidden;border-radius:12px;color:#fff}
+.entry:first-child img{aspect-ratio:1.34}
+.entry:first-child>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:6%;
+  background:linear-gradient(transparent 28%,#0f131be0);text-shadow:0 1px 5px #12141e40}
+.entry:first-child strong{font-size:25px;letter-spacing:.04em}
+.entry:first-child small{color:#ffffffd9;font-size:13px}
+.entry:first-child em{top:14px;right:14px}
+#empty{text-align:center;padding:15vh 0 7vh;color:var(--grey)}
+#empty h3{color:var(--ink);font-size:23px;margin-bottom:10px}
+#empty .btn{margin:26px auto;width:74%}
+#empty svg{width:42px;height:42px;stroke-width:1;margin-bottom:18px}
+#detail{padding-bottom:10px}
+#detail h1{font:600 26px/1.4 "Songti SC","Noto Serif CJK SC",serif;margin:4px 0 6px}
+#when{font-variant-numeric:tabular-nums;letter-spacing:.045em}
+#album{margin:15px 0 12px;display:grid;justify-items:center;grid-template-columns:minmax(0,1fr)}
+.heroMedia{display:block;max-width:100%;max-height:clamp(185px,calc(var(--available) - var(--nav) - 325px),48vh);object-fit:contain;border-radius:9px;background:#ede9e1}
+#replayFrame{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:#000;
+  --filmHeight:clamp(195px,var(--available) - var(--nav) - var(--detailSpace,372px),48vh);
+  width:min(100%,calc(var(--filmHeight)*9/16));aspect-ratio:9/16;
+  box-shadow:0 5px 16px -8px #28211638}
+#replayFrame.landscape{width:min(100%,calc(var(--filmHeight)*16/9));aspect-ratio:16/9}
+#replayFrame.landscape .playDisc{left:4%;bottom:7%}
+#replay,#playFilm,#filmPoster{display:block;position:absolute;inset:0;width:100%;height:100%}
+#replay{object-fit:contain}
+#playFilm{z-index:1;transform:none;opacity:1;background:#000;color:var(--ivory)}
+#playFilm:focus-visible{outline-offset:-4px;outline-color:var(--ivory)}
+#filmPoster{object-fit:cover}
+.playDisc{--size:clamp(42px,5.6vh,50px);position:absolute;left:7%;bottom:4%;width:var(--size);height:var(--size);
+  display:grid;place-items:center;border-radius:50%;border:1px solid #fff9eeb3;
+  background:linear-gradient(145deg,#232a3466,#11151ec4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 1px #ffffff38,0 3px 10px #12131b36}
+.playDisc svg{width:48%;height:48%;fill:currentColor;stroke:none}
+#playFilm:active .playDisc{transform:scale(.94)}
+.switches{gap:7px;margin:0 0 8px;overflow-x:auto;padding:3px 0;scrollbar-width:none}
+.switches::-webkit-scrollbar{display:none}
+.switches button{flex-shrink:0;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:22px;min-height:42px;padding:0 16px}
+#shotTime{display:block;font-size:12px}
+#metadata{margin:10px 0 18px;border-block:1px solid var(--line)}
+#metadata summary{font-size:14px;min-height:50px;justify-content:space-between;list-style:none}
+#metadata summary span:last-child{color:var(--gold)}
+summary::-webkit-details-marker{display:none}
+#placeLine{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:1}
+#erase{color:var(--danger)}
+#moviePanel{text-align:center;gap:5px;padding:0 0 8px;height:calc(var(--available) - var(--nav))}
+#projection{flex:1;min-height:180px;position:relative;background:#000}
+#player{display:block;position:absolute;inset:0;margin:auto;max-width:100%;height:100%;aspect-ratio:9/16;object-fit:contain;background:#000}
+#player.landscape{width:100%;height:auto;max-height:100%;aspect-ratio:16/9}
+#moviePanel>:not(#projection){margin-inline:var(--gutter)}
+#moviePanel #share{width:auto}
+#moviePanel h2{margin:13px 0 0;font:600 23px/1.4 "Songti SC","Noto Serif CJK SC",serif}
+#moviePanel p{color:#ffffffbd;margin:2px 0 13px}
+#moviePanel .foot button{color:#ffffffdb}
+#moviePanel .btn{flex:0 0 auto}
+dialog{border:none;border-radius:22px;background:var(--paper);color:var(--ink);width:min(90vw,410px);padding:25px;max-height:86dvh}
+dialog::backdrop{background:#18191d82;backdrop-filter:blur(4px)}
+dialog p{margin:12px 0;font-size:14px}
+dialog small{display:block;margin:10px 0}
+dialog h2{font-size:23px}
+dialog .btn{font-size:15px}
+dialog.consent::backdrop{background:#111b291e;backdrop-filter:blur(2px)}
+#consent p,#rights p{line-height:1.8;font-size:15px;color:#393c3b}
+#consent .actions{margin-top:14px}
+#aboutPrivacy,.privacyActions{display:flex;flex-wrap:wrap;gap:0 18px}
+#aboutPrivacy{border-top:1px solid var(--line);margin-top:14px;padding-top:5px}
+#aboutPrivacy button,#readPolicy,#withdraw{color:#745022;font-size:15px}
+#policyPage{width:min(94vw,620px);padding:0;max-height:88vh}
+#policyPage article{padding:16px 23px 25px}
+#policyPage .policyNav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:var(--paper);
+  border-bottom:1px solid var(--line);padding:4px 23px;color:var(--grey)}
+#closePolicy{min-width:54px;text-align:right;color:var(--ink)}
+@@POLICY_CSS@@
+#licenses{font:11px/1.45 monospace;white-space:pre-wrap;word-wrap:break-word;max-height:35vh;overflow:auto}
+#toast.quiet{top:calc(var(--nav) + var(--safe-top) + 10px);bottom:auto;background:#192027a8;color:#fffefaeb;
+  pointer-events:none;font-size:12px;padding:7px 13px;border-radius:18px;animation:softHint 1.7s ease both}
+@keyframes softHint{0%,100%{opacity:0}12%,78%{opacity:1}}
+#toast{position:fixed;z-index:6;bottom:max(8%,calc(var(--safe-bottom) + 12px));left:50%;transform:translate(-50%,0);padding:12px 18px;background:#191d21ee;color:white;border-radius:12px;max-width:92vw;width:max-content;font-size:14px}
+@media(max-height:700px){
+  :root{--nav:54px}
+  body[data-view=home]{--mast:62px}
+  .land .legend{margin:6vh 0 22px}
+  #openCam{min-height:51px}
+  .btn{min-height:48px}
+  #tool{padding-top:12px}
+  .option{min-height:64px;gap:5px}
+  #tool p,#picks,#fields{margin:6px 0 10px}
+  #detail{--detailSpace:330px;padding-bottom:4px}
+  #detail h1{margin-top:2px;font-size:24px}
+  #album{margin:8px 0 6px}
+  #mediaList{margin-bottom:3px}
+  #metadata{margin:5px 0 10px}
+  #moviePanel h2{margin-top:6px}
+  #moviePanel p{margin:0 0 7px}
+}
+@media(max-height:700px){
+  #work{padding-bottom:3px}
+  #work[data-phase=review] #explanation{font-size:13px;line-height:1.4;margin:2px 0}
+  #work[data-phase=review] #notice{line-height:1.4;margin:3px 0}
+  #work[data-phase=review] #notice:empty{display:none}
+  #work[data-phase=review] #photoArea{min-height:147px}
+  #work[data-phase=review] #tool{padding-top:8px}
+  #work[data-phase=review] .meta input{padding:10px 4px}
+  #work[data-phase=review] #prompt{margin-top:2px}
+  #work[data-phase=review] #guess{margin:3px 0}
+  #work[data-phase=review] #fields{margin:4px 0 12px}
+}
+@media(max-width:359px){
+  #openCam{font-size:15px;gap:7px;letter-spacing:.05em;padding:10px}
+  #homeActions #history{font-size:14px;gap:5px}
+  #picks{gap:6px}.option{font-size:14px}#placeName{font-size:clamp(23px,8.5vw,29px)}}
+@media(prefers-reduced-motion:reduce){#scan{animation:none}button{transition:none}}
+</style>
+</head>
+<body data-view="home">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M8 6l2-3h4l2 3h4q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4.3"/></symbol>
+<symbol id="library" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M6 9l3 1"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1m1-3h.01"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4m1 3h3v11H4V10h3"/></symbol>
+</defs></svg>
+<header class="bar" id="bar">
+  <button id="back" aria-label="返回" hidden><svg><use href="#left"/></svg></button>
+  <div id="barTitle" hidden></div>
+  <button class="icon" id="aboutBtn" aria-label="关于望远"><svg><use href="#info"/></svg>关于望远</button>
+</header>
+<section id="home">
+  <div class="land" id="atlas" role="region" aria-label="中国实景摄影，左右滑动或使用方向键切换" tabindex="0">
+    <img id="cover" alt="" draggable="false">
+    <div class="brand" id="brand">望远</div>
+    <p class="intro">从城市天际线到田野，抬头看看远方。<br>亲近自然，也让眼睛歇一歇。</p>
+    <div class="legend" id="legend">
+      <div id="city"><svg><use href="#pin"/></svg><span id="region"></span></div>
+      <h1 id="placeName"></h1>
+    </div>
+    <div id="homeActions">
+      <div id="splash">正在准备离线识别…</div>
+      <button class="btn" id="openCam" hidden><svg><use href="#camera"/></svg>拍一张远景</button>
+      <button class="icon" id="history" aria-label="发现簿"><svg><use href="#library"/></svg><span>发现簿</span></button>
+    </div>
+  </div>
+  <script id="coverInfo" type="application/json">@@PLACES@@</script>
+</section>
+<section id="work" hidden>
+  <div id="photoArea"><div id="frame"><canvas id="stage" aria-label="实拍照片与当前观察目标"></canvas><div id="scan" hidden></div></div></div>
+  <div id="tool">
+    <div class="row"><div class="key" id="mode"></div><div id="hintStep" hidden></div></div>
+    <h2 id="prompt" aria-live="polite"></h2>
+    <p id="explanation"></p>
+    <div id="picks" hidden></div>
+    <div id="guess" hidden></div>
+    <div id="fields" hidden>
+      <label class="meta"><span>发现</span><input id="title" maxlength="24" placeholder="给发现起个名字"></label>
+      <label class="meta"><span>地点</span><input id="place" maxlength="60" placeholder="可补记拍摄地点"></label>
+    </div>
+    <div id="notice"></div>
+    <progress value="0" max="100" id="progress" aria-label="合成进度" hidden></progress>
+    <button id="go" class="btn" hidden></button>
+    <div class="choiceRow"><button class="subtle" id="leftAction" hidden></button><button class="subtle" id="rightAction" hidden></button></div>
+  </div>
+</section>
+<section id="book" hidden>
+  <div class="row"><h1>发现簿</h1><p class="hint" id="bookCount"></p></div>
+  <div id="entries"></div><div id="empty" hidden><svg><use href="#library"/></svg><h3 id="emptyTitle">还没有留下足迹</h3><p id="emptyHint">拍一张远景，记下今天的发现。</p><button class="btn" id="startFirst">拍一张远景</button></div>
+</section>
+<section id="detail" hidden>
+  <div class="eyebrow" id="when"></div><h1 id="entryTitle"></h1>
+  <div id="album">
+    <img class="heroMedia" id="picture" alt="发现簿里的照片">
+    <div id="replayFrame" hidden>
+      <video id="replay" playsinline preload="none" aria-label="发现短片"></video>
+      <button type="button" id="playFilm" aria-label="播放短片">
+        <img id="filmPoster" alt="" draggable="false" hidden>
+        <span class="playDisc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 5.2Q6 2.9 8.1 4.1L20 10.9Q21.9 12 20 13.1L8.1 19.9Q6 21.1 6 18.8Z"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <div class="switches" id="mediaList"></div>
+  <small id="shotTime"></small>
+  <details id="metadata">
+    <summary><svg><use href="#pin"/></svg><span id="placeLine"></span><span>编辑</span></summary>
+    <label class="meta"><span>标题</span><input id="rename" maxlength="24"></label>
+    <label class="meta"><span>地点</span><input id="relocate" maxlength="60" placeholder="补记地点"></label>
+    <div class="foot"><button id="saveMeta">保存修改</button><button id="erase">删除这条记录</button></div>
+  </details>
+  <button class="btn" id="sendAgain" hidden><svg><use href="#shareIcon"/></svg>分享给朋友</button>
+  <div class="choiceRow"><button class="btn" id="continue"></button><button id="saveAgain" class="subtle" hidden>保存到手机</button></div>
+</section>
+<section id="moviePanel" hidden>
+  <div id="projection"><video id="player" aria-label="分享短片，轻点显示播放控件" tabindex="0" playsinline muted></video></div>
+  <h2 id="movieTitle"></h2><p class="hint">已存入发现簿。分享时不含地点和答题记录。</p>
+  <button class="btn" id="share"><svg><use href="#shareIcon"/></svg>分享给朋友</button>
+  <div class="foot"><button id="save">保存到手机</button><button id="restart">再拍一张</button></div>
+</section>
+<dialog id="dialog"><h2 id="dialogTitle"></h2><p id="bodyText"></p><small id="credits"></small>
+  <div id="aboutPrivacy" hidden>
+    <button id="openPolicy">隐私政策</button><button id="openRights">权限管理</button><button id="withdraw">撤回同意</button>
+  </div><button class="subtle" id="licenseBtn" hidden>查看摄影与开源许可</button><pre id="licenses" hidden></pre><div class="actions"><button class="btn light" id="no">取消</button><button class="btn" id="yes">确定</button></div></dialog>
+<dialog class="consent" id="consent" aria-labelledby="consentTitle">
+  <h2 id="consentTitle">隐私与使用说明</h2>
+  <p>望远在本机识别照片、保存拍摄时间和观察记录，帮你制作短片。照片可能包含私人信息，请留意取景范围。</p>
+  <p>拍摄时会申请<strong>相机</strong>权限。你也可以另行同意使用<strong>大致位置</strong>来记录地点，系统地址服务可能联网。跳过定位仍可拍摄。</p>
+  <p>拒绝后仍可欣赏首页风景。你可以在「发现簿」的「关于望远」中撤回同意。</p>
+  <button id="readPolicy">阅读《望远隐私政策》</button>
+  <div class="actions"><button class="btn light" id="decline">拒绝</button><button class="btn" id="agree">同意</button></div>
+</dialog>
+<dialog id="policyPage" aria-label="望远隐私政策">
+  <div class="policyNav">望远<button id="closePolicy">关闭</button></div>
+  @@POLICY@@
+</dialog>
+<dialog id="rights" aria-labelledby="rightsTitle">
+  <h2 id="rightsTitle">权限管理</h2>
+  <p><strong>相机</strong>　拍摄远景与特写。关闭后仍可查看发现簿中的照片与短片。</p>
+  <p><strong>大致位置</strong>　为发现簿填写拍摄地点。可在系统设置中关闭，也可手填地点。</p>
+  <div class="actions"><button class="btn light" id="closeRights">返回</button><button class="btn" id="settings">系统设置</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+@@JS@@
+</body></html>

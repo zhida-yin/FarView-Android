@@ -1,0 +1,74 @@
+[
+  {
+    "id": "shanghai",
+    "location": "上海 · 陆家嘴",
+    "title": "浦江远眺",
+    "alt": "晴空下隔着黄浦江远眺上海中心大厦和陆家嘴天际线",
+    "position": "64% 50%",
+    "author": "A Chinese ID",
+    "original": "Skyline of Shanghai at day, Aug 10 2023",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Shanghai_at_day,_Aug_10_2023.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "beijing",
+    "location": "北京 · 朝阳",
+    "title": "中国尊",
+    "alt": "越过树梢远望晨光中的北京国贸楼群和中国尊",
+    "position": "58% 50%",
+    "author": "N509FZ",
+    "original": "Skyline of Beijing CBD from the southeast (20210907074131)",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907074131).jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "hongkong",
+    "location": "香港",
+    "title": "维多利亚港",
+    "alt": "从太平山俯瞰维多利亚港",
+    "position": "50% 42%",
+    "author": "Exploringlife",
+    "original": "Overlook Hong Kong Island north coast, Victoria Harbour and Kowloon from middle section of Lugard Road at daytime (enlarged version and better contrast)",
+    "source": "https://commons.wikimedia.org/wiki/File:Overlook_Hong_Kong_Island_north_coast,_Victoria_Harbour_and_Kowloon_from_middle_section_of_Lugard_Road_at_daytime_(enlarged_version_and_better_contrast).jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "longji",
+    "location": "广西 · 龙胜",
+    "title": "龙脊梯田",
+    "alt": "层层绿色梯田之间的山路",
+    "position": "54% 50%",
+    "author": "Raffaele Nicolussi",
+    "original": "Dragon's Backbone Rice Terraces (Longsheng) - panoramio (1)",
+    "source": "https://commons.wikimedia.org/wiki/File:Dragon%27s_Backbone_Rice_Terraces_%28Longsheng%29_-_panoramio_%281%29.jpg",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "id": "guilin",
+    "location": "广西 · 桂林",
+    "title": "漓江山水",
+    "alt": "喀斯特群峰之间的漓江",
+    "position": "51% 46%",
+    "author": "xiquinhosilva",
+    "original": "Guilin Li River",
+    "source": "https://commons.wikimedia.org/wiki/File:Guilin_Li_River.jpg",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  {
+    "id": "loess",
+    "location": "山西 · 河曲",
+    "title": "黄土高原",
+    "alt": "晚霞映照下的黄土高原沟壑",
+    "position": "48% 52%",
+    "author": "黄河山曲",
+    "original": "Loess Plateau——2012-4-4 - panoramio",
+    "source": "https://commons.wikimedia.org/wiki/File:Loess_Plateau——2012-4-4_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+]

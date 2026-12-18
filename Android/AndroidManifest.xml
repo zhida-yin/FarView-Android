@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.farview.discover" android:versionCode="12" android:versionName="0.2.9">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-feature android:name="android.hardware.location" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <application android:label="望远" android:icon="@drawable/ic_farview" android:roundIcon="@drawable/ic_farview" android:allowBackup="false"
+        android:theme="@style/AppTheme" android:usesCleartextTraffic="false"
+        android:hardwareAccelerated="true">
+        <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait"
+            android:configChanges="screenSize|smallestScreenSize|orientation|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".CameraActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <provider android:name=".ShareProvider" android:exported="false" android:grantUriPermissions="true"
+            android:authorities="cn.farview.discover.media"/>
+    </application>
+</manifest>
